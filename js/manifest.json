@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "谷歌扩展demo",
+  "version": "1.0",
+  "description": "谷歌扩展demo 原生开发",
+  "icons": {
+    "128": "img/logo.png",
+    "48": "img/logo.png",
+    "32": "img/logo.png",
+    "16": "img/logo.png"
+  },
+  "action": {
+     "default_title": "开始抓包",
+    "default_icon": "img/logo.png",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "debugger",
+    "storage",
+    "notifications",
+    "contextMenus",
+    "webRequest",
+    "webRequestBlocking",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "js/api_listen.js",
+        "img/*.png",
+        "img/*.jpg"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "js/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "js/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

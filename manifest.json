@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "电商大数据",
+  "version": "1.0",
+  "description": "电商大数据辅助工具",
+  "icons": {
+    "128": "img/logo2.png",
+    "48": "img/logo2.png",
+    "32": "img/logo2.png",
+    "16": "img/logo2.png"
+  },
+  "action": {
+    "default_title": "开始抓包",
+    "default_icon": "img/logo2.png",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "debugger",
+    "storage",
+    "notifications",
+    "contextMenus",
+    "webRequest",
+    "webRequestBlocking",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://fxg.jinritemai.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "js/hook/api_listen.js",
+        "img/*.png",
+        "img/*.jpg"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "js/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://fxg.jinritemai.com/*"
+      ],
+      "js": [
+        "js/page/messages.js",
+        "js/util/request.js",
+        "js/hook/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

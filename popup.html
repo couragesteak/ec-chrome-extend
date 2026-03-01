@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      font-family: Arial;
+      padding: 12px;
+    }
+    input {
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h3>电商数据同步配置</h3>
+
+  <label>后端地址：</label>
+  <input id="serverUrl" placeholder="https://api.xxx.com">
+
+  <label>认证 Token：</label>
+  <input id="token" placeholder="输入你的 Token">
+
+  <button id="saveBtn">保存配置</button>
+  <button id="testBtn">测试连接</button>
+  <button id="toggleBtn">开启同步</button>
+
+  <div class="status" id="status"></div>
+
+  <script src="js/popup/popup.js"></script>
+</body>
+</html>
