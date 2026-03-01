@@ -9,8 +9,9 @@
     // "/api/v1/getShoporderrecordList",
     // "/api/v1/getShopOrderStatusList",
     // "/api/v1/user/info",
-    "/api/order/searchlist",
-    "/api/order/getOrderLogistics",
+    "/api/order/searchlist", // 订单列表
+    "/api/order/getOrderLogistics", // 物流信息
+    "/v1/aftersale/pc/detail",  // 售后详情
   ];
 
   function matchUrl(url) {
@@ -224,7 +225,6 @@
 
     return oldSend.apply(this, arguments);
   };
-
 
 
 })();
